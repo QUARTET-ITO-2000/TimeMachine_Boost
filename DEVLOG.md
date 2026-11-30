@@ -67,6 +67,9 @@
   `fabf9c743dfc307e39e574c1fd6978b79691cb9f9eb1f56f495c26c8a43733ed`。
 - `record-digests` 不依赖 macOS，现已迁至 `ubuntu-latest`，避免 Release 创建后
   再因 macOS runner 容量不足而失败。
+- GitHub Actions 的 Node.js 20 弃用警告已跟进：`actions/checkout` 升级到 `v7`，
+  `actions/upload-artifact` 升级到 `v7`，`actions/download-artifact` 升级到
+  `v8`。这些版本使用 Node.js 24，避免继续依赖 GitHub 的临时兼容运行。
 
 ### 常用验证
 

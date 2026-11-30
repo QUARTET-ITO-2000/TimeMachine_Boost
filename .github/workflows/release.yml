@@ -38,7 +38,7 @@ jobs:
       TMB_ARCHS: arm64 x86_64
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Build the app from source
         run: sh App/build.sh "$RUNNER_TEMP/dist"
@@ -94,7 +94,7 @@ jobs:
           cat "$RUNNER_TEMP/pkg/SHA256SUMS"
 
       - name: Upload the release assets
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-assets
           path: ${{ runner.temp }}/pkg/*
@@ -109,10 +109,10 @@ jobs:
       contents: write
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download the built assets
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: release-assets
           path: dist
@@ -182,12 +182,12 @@ jobs:
       contents: write
     steps:
       - name: Check out the main branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
 
       - name: Download the published assets
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: release-assets
           path: dist
