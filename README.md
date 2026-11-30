@@ -183,6 +183,7 @@ Honest limit: this pass was written and reviewed by sighted developers. It was n
 
 ## Version history
 
+- **v0.6.3**: Added window-level Touch Bar controls for the main window and Universal release builds for Apple Silicon and Intel Macs. Release CI now validates all three localization files and runs on macOS 15.
 - **v0.6.2**: Security fix in the shell TUI/CLI: `sysctl` and `sudo` are invoked from fixed absolute paths instead of being resolved through `PATH` (CWE-426, CWE-427). Release archives now ship with SHA-256 digests, and `.github/workflows/release.yml` builds and publishes releases from source.
 - **v0.6.1**: Accessibility pass for the SwiftUI GUI (VoiceOver labels/values/hints, spoken results for Boost changes, refreshes, cancelled authorizations and failures, log viewer semantics, button layout at larger text sizes). Not verified with a screen-reader user.
 - **v0.6.0**: The GUI was rewritten in Swift + SwiftUI (same features, authorization model and log behaviour; the switch now always reflects the real state).

@@ -183,6 +183,7 @@ Límite honesto: esta revisión la escribieron y probaron desarrolladores vident
 
 ## Historial de versiones
 
+- **v0.6.3**: controles de Touch Bar en la ventana principal y compilaciones universales para Apple Silicon e Intel. La publicación valida las tres localizaciones y se ejecuta en macOS 15.
 - **v0.6.2**: Corrección de seguridad en la TUI/CLI de shell: `sysctl` y `sudo` se invocan desde rutas absolutas fijas en lugar de resolverse por `PATH` (CWE-426, CWE-427). Los archivos publicados incluyen ahora resúmenes SHA-256 y `.github/workflows/release.yml` compila y publica las versiones desde el código fuente.
 - **v0.6.1**: Revisión de accesibilidad de la GUI de SwiftUI (etiquetas, valores y sugerencias de VoiceOver; anuncio del resultado de los cambios de boost, actualizaciones, autorizaciones canceladas y fallos; semántica del visor de registros; diseño de los botones con texto grande). Sin verificar con una persona usuaria de lector de pantalla.
 - **v0.6.0**: la GUI se reescribió en Swift + SwiftUI (mismas funciones, modelo de autorización y comportamiento de los registros; el interruptor ahora refleja siempre el estado real).

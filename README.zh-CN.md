@@ -182,6 +182,7 @@ SwiftUI GUI 的主要控件都补充了 VoiceOver 的标签、数值与提示；
 
 ## 版本记录
 
+- **v0.6.3**：主窗口新增 Touch Bar 控制；发布包改为 Universal 构建（Apple Silicon + Intel）；发布流程新增三语本地化校验，CI 升级至 macOS 15。
 - **v0.6.2**：修复 Shell TUI/CLI 的安全问题：`sysctl` 与 `sudo` 改为使用固定绝对路径调用，不再依赖 `PATH` 解析（CWE-426、CWE-427）。发布压缩包开始附带 SHA-256 摘要，并新增 `.github/workflows/release.yml` 从源码构建并发布。
 - **v0.6.1**：SwiftUI GUI 无障碍改造（VoiceOver 标签/数值/提示、播报 Boost 切换与刷新/授权取消/失败的结果、日志区域语义、较大字体下的按钮布局）。未经读屏用户实测。
 - **v0.6.0**：GUI 使用 Swift + SwiftUI 重写（功能、授权模型与日志行为保持一致；开关改为以真实状态为准）。
