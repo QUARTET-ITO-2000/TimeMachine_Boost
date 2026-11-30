@@ -65,6 +65,8 @@
 - 发布附件已下载复核：版本 `0.6.3 (11)`，架构 `x86_64 arm64`，签名有效；
   `TimeMachineBoost-0.6.3-macOS.zip` 的 SHA-256 为
   `fabf9c743dfc307e39e574c1fd6978b79691cb9f9eb1f56f495c26c8a43733ed`。
+- `record-digests` 不依赖 macOS，现已迁至 `ubuntu-latest`，避免 Release 创建后
+  再因 macOS runner 容量不足而失败。
 
 ### 常用验证
 
@@ -79,7 +81,5 @@ codesign --verify --deep --strict /tmp/dist/TimeMachineBoost.app
 ### 待办
 
 - 在 Touch Bar 真机上确认刷新按钮布局和 VoiceOver 文案。
-- 后续可把不依赖 macOS 的 `record-digests` 作业改为 `ubuntu-latest`，避免
-  Release 已创建后仍被 macOS runner 容量卡住。
 - 可选：把 CI 与 Release 拆成两个 workflow，减少 PR 运行中的发布逻辑；
   当前单 workflow 可以工作，不是阻塞项。
