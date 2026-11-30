@@ -11,7 +11,8 @@
 - 主分支为 `main`，远程为 `origin`
   （`QUARTET-ITO-2000/TimeMachine_Boost`）。
 - 提交 `3a812c0` 增加了主窗口 Touch Bar 支持。
-- 发布版本为 `0.6.3 (11)`，对应标签 `v0.6.3`；`RELEASE_NOTES.md` 已更新。
+- 发布版本 `0.6.3 (11)` 已通过标签 `v0.6.3` 正式发布；
+  `RELEASE_NOTES.md` 已更新。
 - 旧预览包 `TimeMachineBoost-0.6.2-touchbar-preview.zip` 未纳入 Git。
 
 ### Touch Bar 实现
@@ -56,8 +57,14 @@
   `46476863253` 已成功：Universal 构建、架构检查、本地化检查、bundle 签名、
   特权命令检查和 release-assets 上传全部通过。该次运行大部分时间在等待 macOS
   runner，属于容量排队，不是工作流故障。
-- `v0.6.3` 发布内容包括主窗口 Touch Bar 控制、Universal 构建、三语本地化校验
-  和工作流 runner 修复；正式 Release 由 `chore(release): v0.6.3` 对应的标签触发。
+- `v0.6.3` 发布提交为 `a54032a`，Release：
+  `https://github.com/QUARTET-ITO-2000/TimeMachine_Boost/releases/tag/v0.6.3`。
+- 标签工作流 `46482952628` 的构建、验证和 Release 创建均成功。最后的
+  `record-digests` 作业因 macOS arm64 runner 容量不足被取消，摘要已在本文件中
+  手工补写。并发触发的 main 工作流 `46482952196` 也因同一容量问题未启动。
+- 发布附件已下载复核：版本 `0.6.3 (11)`，架构 `x86_64 arm64`，签名有效；
+  `TimeMachineBoost-0.6.3-macOS.zip` 的 SHA-256 为
+  `fabf9c743dfc307e39e574c1fd6978b79691cb9f9eb1f56f495c26c8a43733ed`。
 
 ### 常用验证
 
@@ -72,6 +79,7 @@ codesign --verify --deep --strict /tmp/dist/TimeMachineBoost.app
 ### 待办
 
 - 在 Touch Bar 真机上确认刷新按钮布局和 VoiceOver 文案。
-- 确认 `v0.6.3` Release 附件、摘要和 `RELEASE_CHECKSUMS.txt` 已自动更新。
+- 后续可把不依赖 macOS 的 `record-digests` 作业改为 `ubuntu-latest`，避免
+  Release 已创建后仍被 macOS runner 容量卡住。
 - 可选：把 CI 与 Release 拆成两个 workflow，减少 PR 运行中的发布逻辑；
   当前单 workflow 可以工作，不是阻塞项。

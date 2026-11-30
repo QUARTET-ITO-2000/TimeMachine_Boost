@@ -28,3 +28,7 @@
 # v0.6.2
 94e9181970549bb4a842a394c1748042fd16e473348d3bd0cba30c617dce8d29  TimeMachineBoost-0.6.2-macOS.zip
 801ff36b43938a0e1f3cc837678c1608f82182bad6be765ae882a06b85bd3f18  boost_time_machine_tui.sh
+
+# v0.6.3 (2026-12-01)
+fabf9c743dfc307e39e574c1fd6978b79691cb9f9eb1f56f495c26c8a43733ed  TimeMachineBoost-0.6.3-macOS.zip
+801ff36b43938a0e1f3cc837678c1608f82182bad6be765ae882a06b85bd3f18  boost_time_machine_tui.sh
