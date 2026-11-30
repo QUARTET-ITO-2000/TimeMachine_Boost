@@ -1,0 +1,71 @@
+# Development Log
+
+本文件用于记录跨对话、跨开发者的工作交接信息。它不属于用户文档，也不替代
+`RELEASE_NOTES.md`。
+
+## 2026-12-01 — Touch Bar support and CI hardening
+
+### 当前状态
+
+- Git 仓库根目录是 `Project/`，外层目录只是工作区，不是仓库。
+- 主分支为 `main`，远程为 `origin`
+  （`QUARTET-ITO-2000/TimeMachine_Boost`）。
+- 提交 `3a812c0` 增加了主窗口 Touch Bar 支持。
+- App 版本仍是 `0.6.2 (10)`；正式发版前需要升级版本并更新
+  `RELEASE_NOTES.md`。
+- 本地预览包 `TimeMachineBoost-0.6.2-touchbar-preview.zip` 未纳入 Git。
+
+### Touch Bar 实现
+
+- 使用窗口级 `NSWindow.touchBar`，而不是 SwiftUI 的 `.touchBar` 修饰器。
+  SwiftUI 方案依赖当前焦点，挂在普通布局容器上可能不显示。
+- 业务状态、授权和回读验证仍全部复用 `BoostViewModel`，Touch Bar 不保存自己的
+  开关状态。
+- 主按钮根据已验证状态显示“Boost / Restore / Read State”，忙时禁用；授权取消
+  或失败不会产生乐观翻转。
+- 刷新按钮必须在初始化
+  `NSButtonTouchBarItem(identifier:title:image:target:action:)` 时同时传入标题和
+  图片。先创建空标题、之后再设置标题会导致图标与文字重叠或按钮显示异常。
+- Touch Bar 只在主窗口和带有 Touch Bar 的 MacBook Pro 上出现；日志窗口暂未增加
+  Touch Bar。
+- 最新布局修复尚未在 Touch Bar 真机上完成最终视觉确认。重点检查刷新按钮、
+  西语长文案和授权框返回后的状态刷新。
+
+### 构建与发布
+
+- `App/build.sh` 支持 `TMB_ARCHS`：
+
+  ```sh
+  TMB_ARCHS="arm64 x86_64" sh App/build.sh /tmp/dist
+  ```
+
+- 默认仍只编译本机架构；CI 和正式预览包应显式构建 Universal。
+- 已验证 Universal 二进制包含 `x86_64 arm64`，且 ad-hoc 签名校验通过。
+- `scripts/check-localizations.sh` 会校验三个 `.strings` 文件可解析、无重复键、
+  键集合一致。当前三种语言均为 76 个键。
+- `.github/workflows/release.yml` 现在会：
+  - 构建 Universal App；
+  - 校验 `arm64` 与 `x86_64` 都存在；
+  - 执行本地化检查；
+  - 保留原有的签名、特权命令、打包、摘要和标签发布流程。
+- 工作流增加了并发控制：分支和 PR 的新运行会取消旧运行，标签发布不会被取消。
+- 2026-12-01 的首次推送运行 `46474489100` 在启动约 1 秒后被取消，所有步骤均未
+  开始；此前运行成功。后续提交触发的新运行应重新确认，不要沿用被取消运行的
+  结论。
+
+### 常用验证
+
+```sh
+cd Project
+sh scripts/check-localizations.sh
+TMB_ARCHS="arm64 x86_64" sh App/build.sh /tmp/dist
+/usr/bin/lipo -archs /tmp/dist/TimeMachineBoost.app/Contents/MacOS/TimeMachineBoost
+codesign --verify --deep --strict /tmp/dist/TimeMachineBoost.app
+```
+
+### 待办
+
+- 在 Touch Bar 真机上确认刷新按钮布局和 VoiceOver 文案。
+- 正式发布前升级 `App/Info.plist` 版本，更新 `RELEASE_NOTES.md`，再打 `v*` 标签。
+- 可选：把 CI 与 Release 拆成两个 workflow，减少 PR 运行中的发布逻辑；
+  当前单 workflow 可以工作，不是阻塞项。

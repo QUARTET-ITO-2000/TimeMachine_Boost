@@ -103,7 +103,10 @@ cd App
 sh build.sh                 # 生成 App/TimeMachineBoost.app
 sh build.sh /tmp/dist       # 或指定输出目录
 TMB_BUILD_MODE=debug sh build.sh /tmp/dist  # 调试构建（-Onone -g）
+TMB_ARCHS="arm64 x86_64" sh build.sh /tmp/dist  # 生成通用二进制 App
 ```
+
+GitHub Actions 的发布工作流会构建这个通用版本，同时支持 Apple Silicon 和 Intel Mac。
 
 校验签名：
 

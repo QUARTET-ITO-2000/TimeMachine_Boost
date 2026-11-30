@@ -103,7 +103,11 @@ cd App
 sh build.sh                 # crea App/TimeMachineBoost.app
 sh build.sh /tmp/dist       # o indica un directorio de salida
 TMB_BUILD_MODE=debug sh build.sh /tmp/dist  # compilación de depuración (-Onone -g)
+TMB_ARCHS="arm64 x86_64" sh build.sh /tmp/dist  # app universal
 ```
+
+El flujo de publicación de GitHub Actions compila esta variante universal para
+Mac con Apple Silicon e Intel.
 
 Verifica la firma:
 

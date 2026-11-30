@@ -8,9 +8,8 @@ name: Build and release
 # Apple Developer Program, add Developer ID signing and notarization to the
 # "Assemble release assets" step.
 #
-# The ZIP is built for the runner's own architecture (arm64 on macos-14). For a
-# universal build, compile twice with -target arm64-apple-macos13.0 and
-# -target x86_64-apple-macos13.0 and merge the two binaries with lipo.
+# The build job produces a universal app (arm64 + x86_64) so the same release
+# archive runs on both Apple Silicon and Intel Macs.
 #
 # A tagged release publishes RELEASE_NOTES.md as the release body and appends the
 # new digests to RELEASE_CHECKSUMS.txt on main. Update RELEASE_NOTES.md for the
@@ -27,16 +26,40 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
 jobs:
   build:
     name: Build and verify
     runs-on: macos-14
+    env:
+      TMB_ARCHS: arm64 x86_64
     steps:
       - name: Check out
         uses: actions/checkout@v4
 
       - name: Build the app from source
         run: sh App/build.sh "$RUNNER_TEMP/dist"
+
+      - name: Verify universal architecture
+        run: |
+          set -eu
+          BINARY="$RUNNER_TEMP/dist/TimeMachineBoost.app/Contents/MacOS/TimeMachineBoost"
+          ARCHS=$(/usr/bin/lipo -archs "$BINARY")
+          echo "Architectures: $ARCHS"
+          case " $ARCHS " in
+            *" arm64 "*) ;;
+            *) echo "::error::release binary is missing arm64"; exit 1 ;;
+          esac
+          case " $ARCHS " in
+            *" x86_64 "*) ;;
+            *) echo "::error::release binary is missing x86_64"; exit 1 ;;
+          esac
+
+      - name: Verify localization files
+        run: sh scripts/check-localizations.sh
 
       - name: Verify the bundle
         run: |
@@ -52,6 +75,8 @@ jobs:
           fi
           grep -q '^SYSCTL_BIN="/usr/sbin/sysctl"$' boost_time_machine_tui.sh
           grep -q '^SUDO_BIN="/usr/bin/sudo"$' boost_time_machine_tui.sh
+          sh -n App/build.sh
+          sh -n scripts/check-localizations.sh
           sh -n boost_time_machine_tui.sh
 
       - name: Assemble release assets
