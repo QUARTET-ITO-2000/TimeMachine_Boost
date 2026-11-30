@@ -52,8 +52,11 @@
 - 2026-12-01 的两次推送（`3a812c0`、`ac031de`）都在启动约 1 秒后被取消，所有
   步骤均未开始。GitHub Actions 页面给出的真实原因是
   `The configuration 'macos-14-arm64-us-default' is not supported`；不是代码、
-  签名或并发策略失败。三个 job 已从 `macos-14` 升级到 `macos-15`，需通过后续
-  推送确认。
+  签名或并发策略失败。
+- 三个 job 已从 `macos-14` 升级到 `macos-15`。提交 `31002fd` 的运行
+  `46476863253` 已成功：Universal 构建、架构检查、本地化检查、bundle 签名、
+  特权命令检查和 release-assets 上传全部通过。该次运行大部分时间在等待 macOS
+  runner，属于容量排队，不是工作流故障。
 
 ### 常用验证
 
