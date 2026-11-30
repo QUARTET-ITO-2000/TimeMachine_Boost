@@ -32,6 +32,7 @@ El valor se aplica en tiempo de ejecución y vuelve al predeterminado tras reini
 - Cambia el valor mediante el diálogo de autorización de administrador del sistema y, después, **lo verifica leyéndolo de nuevo**, en lugar de dar por hecho que funcionó.
 - Botón alternativo de “lectura con privilegios de administrador” cuando el estado no se puede leer directamente.
 - Ventana de registros dedicada que transmite los logs de Time Machine en tiempo real, con opciones de limpiar y desplazamiento automático. Cerrar la ventana detiene la transmisión; la app sigue abierta.
+- Compatibilidad con la Touch Bar en modelos compatibles de MacBook Pro, con el estado actual, la acción de boost y la actualización en la ventana principal. Usa el mismo flujo de autorización de administrador que los controles en pantalla.
 - Interfaz trilingüe: inglés (predeterminado), 简体中文 y Español. Sigue el idioma del sistema y también se puede elegir desde la ventana principal.
 - Sin dependencias de terceros.
 

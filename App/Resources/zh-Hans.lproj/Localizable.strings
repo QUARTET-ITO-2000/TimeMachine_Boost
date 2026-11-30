@@ -36,6 +36,18 @@
 "status.toggleDone.default" = "已恢复系统默认并回读验证：%@ = %@";
 "status.toggleFailed" = "授权或执行失败（退出码 %d），没有修改任何设置。";
 
+/* Touch Bar */
+"touchbar.status.boost" = "加速中";
+"touchbar.status.default" = "系统默认";
+"touchbar.status.unknown" = "状态未知";
+"touchbar.status.busy" = "处理中…";
+"touchbar.status.cancelled" = "已取消";
+"touchbar.status.notChanged" = "未更改";
+"touchbar.action.enableBoost" = "加速";
+"touchbar.action.restoreDefault" = "恢复默认";
+"touchbar.action.readState" = "读取状态";
+"touchbar.refresh" = "刷新";
+
 /* 授权 */
 "auth.cancelledShort" = "授权已取消。";
 "auth.cancelled" = "授权已取消，没有修改任何设置。";

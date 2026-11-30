@@ -36,6 +36,18 @@
 "status.toggleDone.default" = "Restored system default and verified: %@ = %@";
 "status.toggleFailed" = "Authorization or execution failed (exit code %d); nothing was changed.";
 
+/* Touch Bar */
+"touchbar.status.boost" = "Boost on";
+"touchbar.status.default" = "Default";
+"touchbar.status.unknown" = "Unknown";
+"touchbar.status.busy" = "Working…";
+"touchbar.status.cancelled" = "Cancelled";
+"touchbar.status.notChanged" = "Not changed";
+"touchbar.action.enableBoost" = "Boost";
+"touchbar.action.restoreDefault" = "Restore";
+"touchbar.action.readState" = "Read State";
+"touchbar.refresh" = "Refresh";
+
 /* Authorization */
 "auth.cancelledShort" = "Authorization cancelled.";
 "auth.cancelled" = "Authorization cancelled; nothing was changed.";

@@ -32,6 +32,7 @@ The value is applied at runtime and returns to the default after a reboot. This 
 - Toggles through the system administrator authorization dialog, then **reads the value back** to verify the change instead of assuming success.
 - Fallback “read with administrator privileges” button when the value cannot be read directly.
 - Dedicated log window that streams Time Machine logs in real time, with clear/autoscroll support. Closing the window stops the stream; the app keeps running.
+- Touch Bar support on compatible MacBook Pro models, with the current state, boost action and refresh in the main window. It uses the same administrator authorization flow as the on-screen controls.
 - Trilingual interface: English (default), 简体中文 and Español. Follows the system language and can also be chosen from the main window.
 - No third-party dependencies.
 

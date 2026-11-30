@@ -36,6 +36,18 @@
 "status.toggleDone.default" = "Restaurado el valor predeterminado y verificado: %@ = %@";
 "status.toggleFailed" = "Falló la autorización o la ejecución (código de salida %d); no se realizó ningún cambio.";
 
+/* Touch Bar */
+"touchbar.status.boost" = "Acelerado";
+"touchbar.status.default" = "Predeterminado";
+"touchbar.status.unknown" = "Desconocido";
+"touchbar.status.busy" = "Procesando…";
+"touchbar.status.cancelled" = "Cancelado";
+"touchbar.status.notChanged" = "Sin cambios";
+"touchbar.action.enableBoost" = "Acelerar";
+"touchbar.action.restoreDefault" = "Restaurar";
+"touchbar.action.readState" = "Leer estado";
+"touchbar.refresh" = "Actualizar";
+
 /* Autorización */
 "auth.cancelledShort" = "Autorización cancelada.";
 "auth.cancelled" = "Autorización cancelada; no se realizó ningún cambio.";

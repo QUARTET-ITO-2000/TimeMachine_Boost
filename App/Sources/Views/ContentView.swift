@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @StateObject private var model = BoostViewModel()
+    @StateObject private var touchBar = BoostTouchBarController()
     @ObservedObject private var logManager = LogStreamManager.shared
     @Environment(\.openWindow) private var openWindow
 
@@ -68,6 +69,9 @@ struct ContentView: View {
         }
         .padding(20)
         .frame(width: 520, alignment: .leading)
+        .background(WindowAccessor { window in
+            touchBar.attach(to: window, model: model)
+        })
         .task { await model.loadInitialState() }
         .onChange(of: model.status) { status in
             // Only the settled results are announced; the transient reading/applying
@@ -88,6 +92,9 @@ struct ContentView: View {
             }
         } message: {
             Text(L10n.t("language.restartMessage"))
+        }
+        .onDisappear {
+            touchBar.detach()
         }
     }
 
